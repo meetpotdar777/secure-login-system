@@ -112,7 +112,7 @@ The login and 2FA lifecycle runs through four stages:
 
 ---
 
-## Output
+## 🎯 Output
 
 <p align="center">
   <img src="secure_login_system.png" width="1000" title="GeoAQI Engine">
