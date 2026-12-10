@@ -120,5 +120,3 @@ The login and 2FA lifecycle runs through four stages:
 ---
 
 *Built with ❤️ using Node.js, Express, and SQLite*
-
-```
