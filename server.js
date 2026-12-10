@@ -14,6 +14,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const SALT_ROUNDS = 12;
 
+// Trust first reverse proxy (required on Render/cloud hosts for secure cookies & rate limiting)
+app.set('trust proxy', 1);
+
 // Security headers (allowing data: images so the 2FA QR code renders cleanly)
 app.use(
   helmet({
@@ -43,7 +46,7 @@ const authLimiter = rateLimit({
 app.use(
   session({
     name: 'sid',
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET || 'fallback_dev_secret_change_in_prod',
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -115,7 +118,7 @@ app.post('/api/login', authLimiter, async (req, res, next) => {
     req.session.regenerate((err) => {
       if (err) return next(err);
 
-      // If 2FA is enabled, hold a temporary pending state until OTP is verified
+      // Hold temporary pending state until 2FA code is verified
       if (user.twofa_enabled) {
         req.session.pending2faUserId = user.id;
         return res.json({ requires2FA: true, message: 'Enter your 6-digit authenticator code' });
@@ -181,7 +184,6 @@ app.post('/api/2fa/setup', requireAuth, async (req, res, next) => {
       length: 20
     });
 
-    // Store temporarily in session until user confirms with a valid code
     req.session.temp2faSecret = secret.base32;
     const qrDataUrl = await QRCode.toDataURL(secret.otpauth_url);
 

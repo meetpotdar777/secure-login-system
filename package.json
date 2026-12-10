@@ -1,14 +1,22 @@
 {
   "name": "secure-login-system",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Secure Node.js and Express login system with bcrypt password hashing, Joi validation, sessions, and TOTP 2FA",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "nodejs",
+    "express",
+    "authentication",
+    "2fa",
+    "bcrypt",
+    "security"
+  ],
+  "author": "Meet Potdar",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "bcrypt": "^6.0.0",
