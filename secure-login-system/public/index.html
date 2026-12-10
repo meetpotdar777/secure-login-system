@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Login System</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Secure Login System</h1>
+    <p class="subtitle">Hashed Passwords • Joi Validation • Sessions • 2FA</p>
+
+    <div id="alert" class="alert hidden"></div>
+
+    <!-- Auth Tabs (Login / Register) -->
+    <section id="auth-section">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Login</button>
+        <button id="tab-register" class="tab" type="button">Register</button>
+      </div>
+
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required />
+
+        <label for="password">Password (min 8 characters)</label>
+        <input id="password" type="password" minlength="8" placeholder="••••••••" required />
+
+        <button id="auth-submit" class="btn primary" type="submit">Sign In</button>
+      </form>
+    </section>
+
+    <!-- 2FA Login Verification Step -->
+    <section id="twofa-login-section" class="hidden">
+      <h2>Two-Factor Verification</h2>
+      <p class="muted">Enter the 6-digit code from your authenticator app.</p>
+      <form id="twofa-login-form">
+        <label for="login-otp">6-Digit Code</label>
+        <input id="login-otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required />
+        <button class="btn primary" type="submit">Verify &amp; Login</button>
+        <button id="cancel-2fa-login" class="btn secondary" type="button">Back to Login</button>
+      </form>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="dashboard-section" class="hidden">
+      <div class="profile-box">
+        <p><strong>Signed in as:</strong> <span id="user-email"></span></p>
+        <p><strong>2FA Status:</strong> <span id="twofa-badge" class="badge"></span></p>
+      </div>
+
+      <div id="twofa-controls">
+        <button id="setup-2fa-btn" class="btn primary" type="button">Enable 2FA</button>
+        <button id="disable-2fa-btn" class="btn danger hidden" type="button">Disable 2FA</button>
+      </div>
+
+      <div id="twofa-setup-box" class="setup-box hidden">
+        <p>1. Scan this QR code with Google Authenticator or Authy:</p>
+        <img id="qr-image" alt="2FA QR Code" />
+        <p class="muted small">Manual key: <code id="manual-key"></code></p>
+        <form id="enable-2fa-form">
+          <label for="setup-otp">2. Enter the 6-digit code to confirm:</label>
+          <input id="setup-otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required />
+          <button class="btn primary" type="submit">Confirm &amp; Activate 2FA</button>
+        </form>
+      </div>
+
+      <hr />
+      <button id="logout-btn" class="btn secondary" type="button">Logout</button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
